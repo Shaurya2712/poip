@@ -128,7 +128,12 @@ export default function SchedulerPage() {
             <label htmlFor="job-select" className="text-sm text-slate-600">
               Job
             </label>
-            <Select value={selectedJob} onValueChange={setSelectedJob}>
+            <Select
+              value={selectedJob}
+              onValueChange={(value) => {
+                if (value) setSelectedJob(value)
+              }}
+            >
               <SelectTrigger id="job-select" className="h-11 w-full">
                 <SelectValue />
               </SelectTrigger>
